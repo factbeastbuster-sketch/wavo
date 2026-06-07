@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  clerkId   String    @unique
+  email     String    @unique
+  name      String?
+  avatar    String?
+  designDNA Json?
+  plan      String    @default("free")
+  credits   Int       @default(20)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  projects  Project[]
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  framework   String    @default("html")
+  files       Json      @default("{}")
+  subdomain   String?   @unique
+  deployedAt  DateTime?
+  deployUrl   String?
+  isPublic    Boolean   @default(false)
+  thumbnail   String?
+  versions    Version[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([subdomain])
+}
+
+model Version {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  files     Json
+  prompt    String
+  agentLog  Json?
+  createdAt DateTime @default(now())
+
+  @@index([projectId])
+}

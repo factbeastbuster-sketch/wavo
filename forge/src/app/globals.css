@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #080808;
+  --bg-surface: #0F0F0F;
+  --bg-elevated: #161616;
+  --bg-hover: #1C1C1C;
+  --bg-active: #222222;
+  --border-dim: rgba(255,255,255,0.04);
+  --border-base: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --border-bright: rgba(255,255,255,0.24);
+  --border-white: rgba(255,255,255,0.60);
+  --text-primary: #F7F7F7;
+  --text-secondary: #999999;
+  --text-muted: #555555;
+  --text-disabled: #333333;
+  --green: #3ECF8E;
+  --yellow: #F5A623;
+  --red: #F05252;
+  --blue: #4D9EFF;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Geist Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-base);
+  min-height: 100vh;
+}
+
+code, pre {
+  font-family: 'Geist Mono', monospace;
+}
