@@ -1,5 +1,4 @@
 import { prisma } from './prisma';
-import type { Prisma } from '@prisma/client';
 export { prisma };
 
 export async function createUser(data: { clerkId: string; email: string; name?: string }) {
@@ -32,7 +31,7 @@ export async function createProject(data: {
       name: data.name,
       description: data.description,
       userId: data.userId,
-      files: data.files || {},
+      files: JSON.stringify(data.files || {}),
     },
   });
 }
@@ -58,9 +57,9 @@ export async function saveVersion(data: {
   return prisma.version.create({
     data: {
       projectId: data.projectId,
-      files: data.files as Prisma.InputJsonValue,
+      files: JSON.stringify(data.files),
       prompt: data.prompt,
-      agentLog: data.agentLog as Prisma.InputJsonValue | undefined,
+      agentLog: data.agentLog ? JSON.stringify(data.agentLog) : undefined,
     },
   });
 }

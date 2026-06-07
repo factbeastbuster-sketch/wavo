@@ -16,7 +16,7 @@ export default async function SitePage({
     notFound();
   }
 
-  const files = project.files as Record<string, string> | null;
+  const files = project.files ? JSON.parse(project.files) as Record<string, string> : null;
   const html = files?.['index.html'] || '<html><body><h1>No content</h1></body></html>';
 
   return new Response(html, {

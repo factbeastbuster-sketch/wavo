@@ -3,9 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -14,7 +13,7 @@ model User {
   email     String    @unique
   name      String?
   avatar    String?
-  designDNA Json?
+  designDNA String?
   plan      String    @default("free")
   credits   Int       @default(20)
   createdAt DateTime  @default(now())
@@ -29,7 +28,7 @@ model Project {
   userId      String
   user        User      @relation(fields: [userId], references: [id])
   framework   String    @default("html")
-  files       Json      @default("{}")
+  files       String    @default("{}")
   subdomain   String?   @unique
   deployedAt  DateTime?
   deployUrl   String?
@@ -47,9 +46,9 @@ model Version {
   id        String   @id @default(cuid())
   projectId String
   project   Project  @relation(fields: [projectId], references: [id])
-  files     Json
+  files     String
   prompt    String
-  agentLog  Json?
+  agentLog  String?
   createdAt DateTime @default(now())
 
   @@index([projectId])
